@@ -1,4 +1,4 @@
-FROM golang:1.22-alpine AS proto-builder
+FROM golang:1.25-alpine AS proto-builder
 
 RUN apk add --no-cache protobuf protobuf-dev
 RUN go install google.golang.org/protobuf/cmd/protoc-gen-go@latest && \
@@ -18,7 +18,7 @@ RUN mkdir -p internal/infra/grpc/pb && \
       --go-grpc_opt=paths=source_relative \
       orders.proto
 
-FROM golang:1.22-alpine AS builder
+FROM golang:1.25-alpine AS builder
 
 WORKDIR /app
 COPY go.mod go.sum ./
