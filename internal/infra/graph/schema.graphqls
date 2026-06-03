@@ -1,0 +1,19 @@
+type Order {
+  id: String!
+  price: Float!
+  tax: Float!
+  finalPrice: Float!
+}
+
+input CreateOrderInput {
+  price: Float!
+  tax: Float!
+}
+
+type Mutation {
+  createOrder(input: CreateOrderInput!): Order!
+}
+
+type Query {
+  listOrders: [Order!]!
+}
