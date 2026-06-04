@@ -1,12 +1,12 @@
 FROM golang:1.25-alpine AS proto-builder
 
 RUN apk add --no-cache protobuf protobuf-dev
-RUN go install google.golang.org/protobuf/cmd/protoc-gen-go@latest && \
+RUN --network=host go install google.golang.org/protobuf/cmd/protoc-gen-go@latest && \
     go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@latest
 
 WORKDIR /app
 COPY go.mod go.sum ./
-RUN go mod download
+RUN --network=host go mod download
 
 COPY proto/ ./proto/
 RUN mkdir -p internal/infra/grpc/pb && \
@@ -22,7 +22,7 @@ FROM golang:1.25-alpine AS builder
 
 WORKDIR /app
 COPY go.mod go.sum ./
-RUN go mod download
+RUN --network=host go mod download
 
 COPY --from=proto-builder /app/internal/infra/grpc/pb/ ./internal/infra/grpc/pb/
 COPY . .

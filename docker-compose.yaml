@@ -23,6 +23,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      network: host
     container_name: ordersystem
     restart: unless-stopped
     depends_on:

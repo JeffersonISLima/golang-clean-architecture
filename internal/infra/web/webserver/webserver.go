@@ -13,8 +13,11 @@ type WebServer struct {
 }
 
 func NewWebServer(port string) *WebServer {
+	router := chi.NewRouter()
+	router.Use(middleware.Logger)
+	router.Use(middleware.Recoverer)
 	return &WebServer{
-		Router:        chi.NewRouter(),
+		Router:        router,
 		WebServerPort: port,
 	}
 }
@@ -24,7 +27,5 @@ func (ws *WebServer) AddHandler(method, path string, handler http.HandlerFunc) {
 }
 
 func (ws *WebServer) Start() {
-	ws.Router.Use(middleware.Logger)
-	ws.Router.Use(middleware.Recoverer)
 	http.ListenAndServe(":"+ws.WebServerPort, ws.Router)
 }
